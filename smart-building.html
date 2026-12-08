@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WellGrid Smart Building — Edificios inteligentes y reducción de gastos comunes en Santiago</title>
+  <meta name="description" content="Tecnología para comunidades residenciales en Santiago. Reduce los gastos comunes, mejora la gestión del edificio y aumenta el valor de tu propiedad con sistemas inteligentes.">
+  <meta name="keywords" content="reducir gastos comunes Santiago, edificio inteligente Chile, tecnología comité edificio, administración edificio inteligente, Cleverty Chile, domótica edificios Santiago, smart building Zona Oriente">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://wellgrid.cl/smart-building">
+  <meta property="og:title" content="WellGrid Smart Building — Tu edificio, más inteligente y más rentable">
+  <meta property="og:description" content="Reduce gastos comunes, mejora la gestión y valoriza tu edificio con tecnología inteligente. Santiago, Chile.">
+  <meta property="og:image" content="https://wellgrid.cl/fondo.png">
+  <meta property="og:url" content="https://wellgrid.cl/smart-building">
+  <meta property="og:type" content="website">
+  <meta name="geo.region" content="CL-RM">
+  <meta name="geo.placename" content="Santiago, Chile">
+  <meta name="geo.position" content="-33.4569;-70.6483">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='0%25'><stop offset='0%25' stop-color='%2300E39A'/><stop offset='100%25' stop-color='%230066FF'/></linearGradient></defs><path d='M5 15 L22 65 L38 25 L50 45 L62 25 L78 65 L95 15' stroke='url(%23g)' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/><circle cx='5' cy='15' r='6' fill='%2300E39A'/><circle cx='38' cy='25' r='5' fill='%2300B4C8'/><circle cx='62' cy='25' r='5' fill='%2300B4C8'/><circle cx='95' cy='15' r='6' fill='%230066FF'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "WellGrid Smart Building",
+    "description": "Tecnología para comunidades residenciales y edificios en Santiago. Reducción de gastos comunes y gestión inteligente.",
+    "url": "https://wellgrid.cl/smart-building",
+    "telephone": "+56948590700",
+    "areaServed": ["Santiago", "Las Condes", "Vitacura", "Lo Barnechea", "Providencia", "Ñuñoa"],
+    "geo": { "@type": "GeoCoordinates", "latitude": -33.4569, "longitude": -70.6483 },
+    "serviceType": ["Edificios inteligentes", "Gestión de comunidades residenciales", "Reducción de gastos comunes", "Tecnología para administración de edificios"]
+  }
+  </script>
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --verde:  #00E39A;
+      --teal:   #00B4C8;
+      --azul:   #0066FF;
+      --navy:   #0A1322;
+      --navy2:  #0d1a2e;
+      --blanco: #F5F7FA;
+      --gris:   #8899AA;
+      --grad:   linear-gradient(90deg, #00E39A, #00B4C8, #0066FF);
+      --grad45: linear-gradient(135deg, #00E39A 0%, #00B4C8 50%, #0066FF 100%);
+      --font:   'Inter', -apple-system, sans-serif;
+      --nav-h:  72px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); background: var(--navy); color: var(--blanco); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      padding: 1.375rem 7%;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: all 0.45s ease;
+    }
+    nav.scrolled { background: rgba(10,19,34,0.97); backdrop-filter: blur(16px); padding: 0.9rem 7%; box-shadow: 0 2px 32px rgba(0,0,0,0.4); }
+    .nav-logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+    .nav-logo svg { width: 44px; height: 32px; }
+    .nav-brand { font-size: 1.15rem; font-weight: 600; color: var(--blanco); letter-spacing: -0.02em; }
+    .nav-brand span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .nav-cta {
+      background: var(--grad45); color: var(--navy); font-weight: 600;
+      font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase;
+      padding: 0.6rem 1.4rem; border-radius: 50px; text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative; padding-top: var(--nav-h);
+      overflow: hidden;
+      background: url('./tita.png') center/cover no-repeat;
+    }
+    .hero-video {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; z-index: 0;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(135deg, rgba(10,19,34,0.92) 0%, rgba(10,19,34,0.6) 60%, rgba(0,102,255,0.12) 100%);
+    }
+    .hero-inner { position: relative; z-index: 2; padding: 0 7%; max-width: 700px; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(0,102,255,0.12); border: 1px solid rgba(0,102,255,0.3);
+      border-radius: 50px; padding: 0.35rem 1rem; margin-bottom: 1.8rem;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #6699FF;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 1.2rem;
+    }
+    .hero h1 em { font-style: normal; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-sub { font-size: 1.15rem; font-weight: 300; color: rgba(245,247,250,0.8); line-height: 1.6; margin-bottom: 2.4rem; max-width: 540px; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--grad45); color: var(--navy); font-weight: 700;
+      font-size: 0.95rem; padding: 0.95rem 2rem; border-radius: 50px;
+      text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,102,255,0.35); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      border: 1px solid rgba(245,247,250,0.3); color: var(--blanco);
+      font-size: 0.95rem; padding: 0.95rem 2rem; border-radius: 50px;
+      text-decoration: none; transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--azul); background: rgba(0,102,255,0.08); }
+
+    /* STRIP */
+    .strip {
+      background: var(--grad45); padding: 1.1rem 7%;
+      display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+    }
+    .strip-item { display: flex; align-items: center; gap: 0.5rem; color: var(--navy); font-size: 0.82rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+
+    /* SECTIONS */
+    section { padding: 6rem 7%; }
+    .section-label {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+      background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+    }
+    h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
+    .accent { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .lead { font-size: 1.08rem; color: rgba(245,247,250,0.72); line-height: 1.75; max-width: 620px; }
+
+    /* PROBLEMA COMITE */
+    .problema { background: var(--navy2); }
+    .problema-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 3.5rem; }
+    .problema-visual {
+      background: rgba(0,102,255,0.06); border: 1px solid rgba(0,102,255,0.15);
+      border-radius: 20px; padding: 2.5rem; display: flex; flex-direction: column; gap: 1.2rem;
+    }
+    .prob-item { display: flex; align-items: flex-start; gap: 1rem; }
+    .prob-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--grad45); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1.1rem; }
+    .prob-text { font-size: 0.95rem; color: rgba(245,247,250,0.85); line-height: 1.5; }
+    .prob-text strong { color: var(--blanco); display: block; margin-bottom: 0.2rem; }
+
+    /* SOLUCIONES */
+    .soluciones { background: var(--navy); }
+    .sol-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+    .sol-card {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px; padding: 2rem; transition: border-color 0.3s, transform 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .sol-card:hover { border-color: rgba(0,102,255,0.35); transform: translateY(-4px); }
+    .sol-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--grad); opacity: 0; transition: opacity 0.3s;
+    }
+    .sol-card:hover::before { opacity: 1; }
+    .sol-num { font-size: 2.5rem; font-weight: 700; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 1rem; }
+    .sol-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.6rem; }
+    .sol-card p { font-size: 0.88rem; color: rgba(245,247,250,0.65); line-height: 1.6; }
+    .sol-items { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+    .sol-items span { font-size: 0.8rem; color: #6699FF; display: flex; align-items: center; gap: 0.4rem; }
+    .sol-items span::before { content: '→'; }
+
+    /* NUMEROS */
+    .numeros { background: var(--navy2); }
+    .numeros-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3.5rem; }
+    .numero-card {
+      text-align: center; padding: 2.5rem 1.5rem;
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+    }
+    .numero-val { font-size: 3rem; font-weight: 700; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; margin-bottom: 0.5rem; }
+    .numero-label { font-size: 0.95rem; color: rgba(245,247,250,0.72); line-height: 1.4; }
+
+    /* COMO FUNCIONA */
+    .como { background: var(--navy); }
+    .como-steps { display: flex; gap: 0; margin-top: 3.5rem; position: relative; }
+    .como-steps::before {
+      content: ''; position: absolute; top: 28px; left: calc(16.6% + 28px); right: calc(16.6% + 28px);
+      height: 2px; background: var(--grad); z-index: 0;
+    }
+    .paso {
+      flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 0 1.2rem; position: relative; z-index: 1;
+    }
+    .paso-num {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--grad45); display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; font-weight: 700; color: var(--navy); margin-bottom: 1.2rem;
+    }
+    .paso h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .paso p { font-size: 0.85rem; color: rgba(245,247,250,0.65); line-height: 1.5; }
+
+    /* CLEVERTY */
+    .cleverty { background: var(--navy2); }
+    .cleverty-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 3.5rem; }
+    .cleverty-text .lead { margin-bottom: 1.5rem; }
+    .cleverty-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      color: var(--teal); font-size: 0.9rem; text-decoration: none; border-bottom: 1px solid rgba(0,180,200,0.3);
+      padding-bottom: 2px; transition: border-color 0.2s;
+    }
+    .cleverty-link:hover { border-color: var(--teal); }
+    .cleverty-quote {
+      background: rgba(0,102,255,0.06); border: 1px solid rgba(0,102,255,0.2);
+      border-radius: 20px; padding: 2.5rem;
+    }
+    .cleverty-quote blockquote { font-size: 1.2rem; font-weight: 300; line-height: 1.7; color: rgba(245,247,250,0.9); font-style: italic; margin-bottom: 1.5rem; }
+    .cleverty-quote blockquote strong { color: #6699FF; font-style: normal; font-weight: 600; }
+    .cleverty-zona { font-size: 0.8rem; letter-spacing: 0.08em; color: var(--gris); text-transform: uppercase; }
+
+    /* CTA FINAL */
+    .cta-final {
+      background: linear-gradient(135deg, var(--navy2) 0%, rgba(0,102,255,0.12) 100%);
+      text-align: center; padding: 7rem 7%;
+    }
+    .cta-final h2 { margin-bottom: 1rem; }
+    .cta-final p { font-size: 1.1rem; color: rgba(245,247,250,0.72); margin-bottom: 2.5rem; max-width: 520px; margin-left: auto; margin-right: auto; }
+    .cta-wsp {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      background: #25D366; color: #fff; font-weight: 700; font-size: 1.1rem;
+      padding: 1.1rem 2.4rem; border-radius: 50px; text-decoration: none;
+      box-shadow: 0 8px 32px rgba(37,211,102,0.3); transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .cta-wsp:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(37,211,102,0.4); }
+    .cta-sub { margin-top: 1.2rem; font-size: 0.82rem; color: var(--gris); }
+
+    /* FOOTER */
+    footer {
+      background: rgba(0,0,0,0.3); border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 2rem 7%; display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    footer p { font-size: 0.8rem; color: var(--gris); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: 0.8rem; color: var(--gris); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--verde); }
+
+    @media (max-width: 768px) {
+      .problema-grid, .cleverty-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .sol-grid, .numeros-grid { grid-template-columns: 1fr; }
+      .como-steps { flex-direction: column; gap: 2rem; }
+      .como-steps::before { display: none; }
+      .strip { gap: 1rem; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav" aria-label="Navegación principal">
+  <a href="/" class="nav-logo" aria-label="WellGrid inicio">
+    <svg viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#00E39A"/>
+        <stop offset="50%" stop-color="#00B4C8"/>
+        <stop offset="100%" stop-color="#0066FF"/>
+      </linearGradient></defs>
+      <path d="M5 15 L22 65 L38 25 L50 45 L62 25 L78 65 L95 15" stroke="url(#lg)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="5" cy="15" r="6" fill="#00E39A"/>
+      <circle cx="38" cy="25" r="5" fill="#00B4C8"/>
+      <circle cx="62" cy="25" r="5" fill="#00B4C8"/>
+      <circle cx="95" cy="15" r="6" fill="#0066FF"/>
+    </svg>
+    <span class="nav-brand">Well<span>Grid</span> <span style="font-weight:300; color: rgba(245,247,250,0.6);">Smart Building</span></span>
+  </a>
+  <a href="https://wa.me/56948590700?text=Hola%2C%20soy%20del%20comit%C3%A9%20o%20administraci%C3%B3n%20de%20un%20edificio%20y%20quiero%20saber%20m%C3%A1s%20sobre%20WellGrid%20Smart%20Building" class="nav-cta" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp">Hablar con un experto</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" aria-label="Presentación WellGrid Smart Building">
+  <video class="hero-video" autoplay muted loop playsinline poster="./tita.png" aria-hidden="true">
+    <source src="./smart-building-hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="#6699FF"/><circle cx="6" cy="6" r="6" stroke="#6699FF" stroke-opacity="0.3"/></svg>
+      WellGrid Smart Building · Santiago, Chile
+    </div>
+    <h1>¿Tu edificio gasta más<br>de lo que <em>debería?</em></h1>
+    <p class="hero-sub">Los gastos comunes suben cada año. La administración manual genera errores. Los residentes se quejan. Hay una solución — y no requiere una obra mayor.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/56948590700?text=Hola%2C%20soy%20del%20comit%C3%A9%20de%20un%20edificio%20y%20quiero%20saber%20c%C3%B3mo%20reducir%20los%20gastos%20comunes%20con%20tecnolog%C3%ADa" class="btn-primary" target="_blank" rel="noopener" aria-label="Consultar reducción de gastos comunes">
+        📱 Consultar reducción de gastos
+      </a>
+      <a href="#soluciones" class="btn-ghost" aria-label="Ver soluciones para edificios">Ver soluciones</a>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip" role="complementary" aria-label="Propuesta de valor">
+  <div class="strip-item">✦ Hasta 30% menos en gastos comunes</div>
+  <div class="strip-item">✦ Gestión digital para el comité</div>
+  <div class="strip-item">✦ Mayor valor de la propiedad</div>
+  <div class="strip-item">✦ Santiago, Chile</div>
+</div>
+
+<!-- PROBLEMA DEL COMITE -->
+<section class="problema" aria-labelledby="problema-title">
+  <div class="section-label">El problema real</div>
+  <h2 id="problema-title">Gestionar un edificio hoy<br><span class="accent">es innecesariamente difícil</span></h2>
+  <div class="problema-grid">
+    <div>
+      <p class="lead" style="margin-bottom: 1.5rem;">El comité trabaja sin herramientas. La administración usa hojas de cálculo. Los residentes reclaman por WhatsApp. Y los gastos suben sin que nadie entienda bien por qué.</p>
+      <p class="lead">La tecnología para edificios inteligentes ya existe — el problema es que nadie la había adaptado para las comunidades residenciales de Santiago.</p>
+      <p style="margin-top: 1.5rem; font-size: 1.05rem; color: #6699FF; font-weight: 500;">WellGrid Smart Building lo cambia.</p>
+    </div>
+    <div class="problema-visual" aria-label="Problemas que resolvemos">
+      <div class="prob-item">
+        <div class="prob-icon" aria-hidden="true">💸</div>
+        <div class="prob-text"><strong>Gastos comunes que suben sin control</strong>Iluminación, ascensores, áreas comunes — sin gestión inteligente, el consumo se dispara.</div>
+      </div>
+      <div class="prob-item">
+        <div class="prob-icon" aria-hidden="true">📋</div>
+        <div class="prob-text"><strong>Administración manual y propensa a errores</strong>Planillas, correos sin respuesta, actas perdidas. La gestión del edificio no debería depender de una persona.</div>
+      </div>
+      <div class="prob-item">
+        <div class="prob-icon" aria-hidden="true">🔑</div>
+        <div class="prob-text"><strong>Accesos sin control ni registro</strong>¿Quién entró al subterráneo ayer? ¿A qué hora llegó el proveedor? Sin un sistema, no hay respuesta.</div>
+      </div>
+      <div class="prob-item">
+        <div class="prob-icon" aria-hidden="true">📉</div>
+        <div class="prob-text"><strong>Valor del inmueble estancado</strong>Un edificio con tecnología inteligente se arrienda y vende mejor. Sin ella, compite solo por precio.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUCIONES -->
+<section id="soluciones" class="soluciones" aria-labelledby="soluciones-title">
+  <div class="section-label">Qué implementamos</div>
+  <h2 id="soluciones-title">Tecnología que <span class="accent">reduce costos</span> y mejora la vida</h2>
+  <div class="sol-grid">
+    <article class="sol-card" aria-label="Gestión energética inteligente">
+      <div class="sol-num">01</div>
+      <h3>Gestión energética</h3>
+      <p>Monitoreo y control automático del consumo en áreas comunes. El ahorro se ve desde el primer mes.</p>
+      <div class="sol-items">
+        <span>Iluminación LED inteligente</span>
+        <span>Sensores de presencia</span>
+        <span>Monitoreo de consumo en tiempo real</span>
+        <span>Alertas de consumo anómalo</span>
+        <span>Reportes mensuales automáticos</span>
+      </div>
+    </article>
+    <article class="sol-card" aria-label="Control de accesos y seguridad">
+      <div class="sol-num">02</div>
+      <h3>Accesos y seguridad</h3>
+      <p>Control digital de quién entra, cuándo y por dónde. Registro automático y alertas en tiempo real.</p>
+      <div class="sol-items">
+        <span>Control de acceso sin llaves</span>
+        <span>Registro de visitantes y proveedores</span>
+        <span>Cámaras integradas al sistema</span>
+        <span>App para residentes y administración</span>
+        <span>Alertas de seguridad instantáneas</span>
+      </div>
+    </article>
+    <article class="sol-card" aria-label="Gestión digital para el comité">
+      <div class="sol-num">03</div>
+      <h3>Gestión digital</h3>
+      <p>Plataforma digital para administrar el edificio: cobros, comunicaciones, mantenciones y documentos.</p>
+      <div class="sol-items">
+        <span>Portal para residentes</span>
+        <span>Cobro digital de gastos comunes</span>
+        <span>Gestión de reclamos y solicitudes</span>
+        <span>Actas y documentos digitales</span>
+        <span>Panel de control para el comité</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- NUMEROS -->
+<section class="numeros" aria-label="Resultados esperados">
+  <div class="section-label">Lo que logran los edificios que se suman</div>
+  <h2>Resultados <span class="accent">medibles</span></h2>
+  <div class="numeros-grid">
+    <div class="numero-card">
+      <div class="numero-val">-30%</div>
+      <div class="numero-label">Reducción promedio en consumo energético de áreas comunes</div>
+    </div>
+    <div class="numero-card">
+      <div class="numero-val">+15%</div>
+      <div class="numero-label">Aumento en valor de arriendo y venta vs edificios sin tecnología</div>
+    </div>
+    <div class="numero-card">
+      <div class="numero-val">100%</div>
+      <div class="numero-label">Visibilidad del comité sobre gastos, accesos y operación del edificio</div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="como" aria-labelledby="como-title">
+  <div class="section-label">El proceso</div>
+  <h2 id="como-title">De la reunión de comité<br><span class="accent">al edificio inteligente</span></h2>
+  <div class="como-steps">
+    <div class="paso">
+      <div class="paso-num" aria-label="Paso 1">1</div>
+      <h3>Diagnóstico gratuito</h3>
+      <p>Visitamos el edificio, auditamos el consumo y detectamos dónde están las pérdidas reales.</p>
+    </div>
+    <div class="paso">
+      <div class="paso-num" aria-label="Paso 2">2</div>
+      <h3>Propuesta al comité</h3>
+      <p>Presentamos las soluciones con proyección de ahorro, costo de implementación y plazo de retorno.</p>
+    </div>
+    <div class="paso">
+      <div class="paso-num" aria-label="Paso 3">3</div>
+      <h3>Implementación y soporte</h3>
+      <p>Instalamos, capacitamos al comité y la administración, y entregamos soporte continuo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CLEVERTY -->
+<section class="cleverty" aria-labelledby="cleverty-title">
+  <div class="section-label">Nuestra tecnología</div>
+  <h2 id="cleverty-title">Distribuidor oficial de <span class="accent">Cleverty</span> en Chile</h2>
+  <div class="cleverty-inner">
+    <div class="cleverty-text">
+      <p class="lead" style="margin-bottom: 1.5rem;">Cleverty es la plataforma líder en gestión inteligente para comunidades residenciales — y WellGrid es su distribuidor e integrador para Chile.</p>
+      <p class="lead" style="margin-bottom: 2rem;">Gestión de gastos comunes, control de accesos, comunicaciones con residentes y monitoreo energético — todo en una sola plataforma conectada.</p>
+      <a href="https://cleverty.app" class="cleverty-link" target="_blank" rel="noopener" aria-label="Conocer Cleverty">Conocer Cleverty →</a>
+    </div>
+    <div class="cleverty-quote">
+      <blockquote>"Un edificio inteligente <strong>no es un lujo</strong> — es la diferencia entre una comunidad que pierde dinero cada mes y una que lo optimiza."</blockquote>
+      <div class="cleverty-zona">📍 Santiago · Zona Oriente · Chile</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final" aria-labelledby="cta-title">
+  <div class="section-label">Hablemos del edificio</div>
+  <h2 id="cta-title">Diagnóstico gratuito<br><span class="accent">para tu comunidad</span></h2>
+  <p>¿Eres del comité o la administración? Escríbenos — evaluamos el edificio, identificamos los ahorros y te presentamos una propuesta sin costo.</p>
+  <a id="cta-wsp" href="https://wa.me/56948590700?text=Hola%2C%20soy%20del%20comit%C3%A9%20o%20administraci%C3%B3n%20de%20un%20edificio%20en%20Santiago%20y%20quiero%20un%20diagn%C3%B3stico%20gratuito%20con%20WellGrid%20Smart%20Building" class="cta-wsp" target="_blank" rel="noopener" aria-label="Solicitar diagnóstico gratuito por WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Quiero el diagnóstico gratuito
+  </a>
+  <p class="cta-sub">+56 9 4859 0700 · Para comités y administraciones · Sin compromiso</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 WellGrid Smart Building · Santiago, Chile</p>
+  <div class="footer-links">
+    <a href="/">WellGrid</a>
+    <a href="/renova">Renova</a>
+    <a href="/smart-home">Smart Home</a>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  const ctaWsp = document.getElementById('cta-wsp');
+  setTimeout(() => {
+    ctaWsp.href = 'https://wa.me/56948590700?text=Hola%2C%20llevo%20un%20rato%20viendo%20WellGrid%20Smart%20Building%20y%20quiero%20saber%20c%C3%B3mo%20reducir%20los%20gastos%20comunes%20de%20mi%20edificio';
+  }, 15000);
+  setTimeout(() => {
+    ctaWsp.href = 'https://wa.me/56948590700?text=Hola%2C%20quiero%20hablar%20sobre%20tecnolog%C3%ADa%20inteligente%20para%20nuestro%20edificio%20en%20Santiago';
+  }, 45000);
+</script>
+</body>
+</html>
